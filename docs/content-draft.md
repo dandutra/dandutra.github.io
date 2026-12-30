@@ -31,7 +31,7 @@ I built this to help me find my next job. It collects and deduplicates postings 
 
 Shift-rotation matcher for offshore crews
 
-Casa Escala solves a real problem for 92 users as of October 2026: it finds and ranks the dates that work best for a group to meet, based on everyone’s offshore work rotations. I wished this had existed when I was planning my wedding. It's a Go monolith with server-rendered pages, SQLite with streaming backups, Google or email sign-in, and about 480 tests that run in CI against a real database.
+Casa Escala solves a real problem for 155 users as of December 2026: it finds and ranks the dates that work best for a group to meet, based on everyone’s offshore work rotations. I wished this had existed when I was planning my wedding. It's a Go monolith with server-rendered pages, SQLite with streaming backups, Google or email sign-in, and about 480 tests that run in CI against a real database.
 
 `Go` `SQLite` `htmx` `HTML/CSS/JS` `OAuth 2.0` `AWS SES` `Caddy` `systemd` `Litestream` `GitHub Actions`
 
@@ -140,7 +140,7 @@ Feb 2019 – Mar 2024 · Rio de Janeiro, Brazil
 
 ### Casa Escala, shift-rotation matcher for offshore crews · casaescala.me
 
-- Go web app that ranks the dates that work best for a group to meet, from each member's work rotation. 92 users as of October 2026.
+- Go web app that ranks the dates that work best for a group to meet, from each member's work rotation. 155 users as of December 2026.
 - Server-rendered pages with htmx, SQLite, Google OAuth and email sign-in.
 - About 480 tests against a real database, CI on GitHub Actions, deployed to a VPS with Caddy, systemd and Litestream backups for under $10 a month.
 
