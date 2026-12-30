@@ -10,7 +10,7 @@ Every rule below is checkable in review.
 2. Every claim on a card has a link or a number behind it ("~480 tests", "11 ADRs"). No adjectives about Daniel ("passionate", "detail-oriented").
 3. One idea per sentence. Card summaries are three sentences at most.
 4. Dates sit in the same place and use one format: `May 2025 – Dec 2025`.
-5. Page weight stays under budget: `index.html` + CSS + JS under 30 KB, plus two screenshots under 40 KB each.
+5. Page weight stays under budget: `index.html` + CSS + JS under 30 KB, plus an optional Charter webfont under 15 KB and two screenshots under 40 KB each.
 6. Nothing needs a click, hover or JS to be read. No `<details>`, tabs or modals. The one exception is the phone section menu: it holds links to sections of this page plus the Resume link the header already shows, and it opens without JS.
 
 ## Constraints
@@ -23,15 +23,14 @@ Every rule below is checkable in review.
 ## Look
 
 - Single column capped at `66ch`.
-- Fonts: `'Helvetica Neue', Helvetica, Arial, sans-serif`, which loads nothing. Section headings use the system serif stack `Charter, 'Bitstream Charter', 'Iowan Old Style', Georgia, serif`, which also loads nothing. Tech tags (15px) and inline code (16px) use the system monospace stack.
-- Each section heading has a 32×3px bar in the link colour above it. The bar and the serif are screen-only, so the printed resume uses the body font throughout.
-- Type scale on `index.html`: section headings 32px, card and entry headings 24px, body copy 18px at line height 1.75. In the header, the headline is 21px, and the status line and links are 18px. Short lines stay at 17px and 1.6.
-- Colours, light: background `#fefefa`, text `#1b1d1f`, muted `#5a6068`, links `#2c5a8c`, tag fill `#e4e6e9`. Dark: background `#222222`, text `#e8eaed`, muted `#a5abb3`, links `#8db6e3`, tag fill `#2f353c`. Every text colour passes AA on its background; muted text is the lowest at 6.3:1 in light and 6.9:1 in dark.
-- No divider lines between sections; whitespace separates them.
-- Spacing on `index.html`, phone then desktop: 70/56px between blocks, 40/32px above each section heading and 50/40px between projects. Cards, the HOOPP entry and the Experience, How I Work, About and Contact headings have a 28/22px gap below. The Jellyfin card has an extra 30/24px above it.
-- One muted blue accent for links, underlined only on hover. Links inside running text are also weight 600. WCAG 1.4.1 asks for 3:1 contrast between link and body text, and the link colour alone does not reach it. No icons except the theme toggle, the phone menu button and the back-to-top link. Links are text ("GitHub", "LinkedIn").
+- Headings, navigation and metadata use Helvetica Neue, Helvetica or Arial. The printed résumé keeps this sans-serif stack. Tech tags and code use system monospace.
+- Screen prose uses installed Charter or Bitstream Charter, then the regular WOFF2 from [Butterick’s Charter distribution](https://practicaltypography.com/charter.html). The font and its [Bitstream license](../assets/fonts/LICENSE.txt) live in `assets/fonts`. Georgia and the generic serif family cover loading and download failures.
+- Section headings are 32px with a 32×3px green bar above them. Entry headings are 24px. Reading text is 20px with 1.55 line height. The headline is 21px, with the location on its own line up to 30rem. Status and contact links are 18px.
+- Light theme uses white, text `#202124`, muted text `#545b62`, links `#087443` and tag fill `#f1f3f4`. Dark theme uses `#101214`, text `#e8eaed`, muted text `#adb5bd`, links `#55d68c` and tag fill `#23272b`.
+- Whitespace separates sections. Blocks have a 40px gap and sections have 16px top padding. Cards use 18px gaps. Project gaps are 50px on phones and 40px on desktop. Jellyfin has an extra 30px on phones and 24px on desktop.
+- Links in prose, subtitles and status lines stay underlined. No icons except the theme toggle, the phone menu button and the back-to-top link. Links are text ("GitHub", "LinkedIn").
 - Back to top: an `<a href="#top">` fixed in a bottom corner, with the arrow from `assets/back-to-top-arrow.svg` inlined with `fill="currentColor"` so it follows the theme, and an `aria-label`. It fades in after the reader scrolls, through `animation-timeline: scroll()` and no JS. Browsers without scroll-driven animations show it all the time.
-- Desktop: a section nav (Projects, Experience, How I Work, About, Contact, Resume) sits in the right margin and stays in view with `position: sticky`. It is 22px with line height 2.5.
+- Desktop: a section nav (Projects, Experience, How I Work, About, Contact, Resume) sits in the right margin and stays in view with `position: sticky`. It is 18px with line height 2.5.
 - Phone: a sticky top bar holds "Daniel's portfolio" (the `h1` below already gives the name), the theme toggle and a menu button. The menu is a `popover` element opened by `popovertarget`, so it needs no JS. The browser handles Esc, outside clicks and focus. Its `::backdrop` blurs the page behind the links.
 - Light and dark themes through CSS custom properties. The default follows `prefers-color-scheme`. A two-state toggle overrides it and saves the choice to `localStorage`.
 - A small inline script in `<head>` applies the saved theme before first paint. Without JS the page follows the OS theme and the toggle is hidden.

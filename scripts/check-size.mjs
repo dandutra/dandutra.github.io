@@ -15,6 +15,11 @@ console.log(
 );
 if (pageBytes > 30 * KB) failures.push("index.html + CSS + JS");
 
+const font = "assets/fonts/charter.woff2";
+const fontBytes = sizeOf(font);
+console.log(`${font}: ${(fontBytes / KB).toFixed(1)} KB (limit 15 KB)`);
+if (fontBytes > 15 * KB) failures.push(font);
+
 const screenshots = readdirSync("assets").filter((f) => f.endsWith(".webp"));
 for (const f of screenshots) {
   const bytes = sizeOf(`assets/${f}`);
@@ -23,7 +28,7 @@ for (const f of screenshots) {
 }
 
 console.log(
-  `Checked ${pageFiles.length + screenshots.length} files, ${failures.length} over budget.`,
+  `Checked ${pageFiles.length + screenshots.length + 1} files, ${failures.length} over budget.`,
 );
 if (screenshots.length === 0) failures.push("no screenshots found in assets/");
 if (failures.length) {
