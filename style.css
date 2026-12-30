@@ -20,10 +20,10 @@
   --font: "Helvetica Neue", Helvetica, Arial, sans-serif;
   --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
-  --block-gap: 70px;
-  --section-pad: 40px;
+  --block-gap: 40px;
+  --section-pad: 16px;
   --project-gap: 50px;
-  --card-gap: 28px;
+  --card-gap: 18px;
   --card-split: 30px;
 }
 
@@ -282,8 +282,17 @@ h1 {
 }
 
 .headline {
+  text-wrap: balance;
   font-size: 21px;
   line-height: 1.4;
+}
+
+@media screen and (max-width: 30rem) {
+  /* Put the location on its own line in place of the separator. */
+  .headline span {
+    display: block;
+    font-size: 0;
+  }
 }
 
 .status {
@@ -473,10 +482,7 @@ ul.prose {
 
 @media (min-width: 64rem) {
   :root {
-    --block-gap: 56px;
-    --section-pad: 32px;
     --project-gap: 40px;
-    --card-gap: 22px;
     --card-split: 24px;
   }
 
@@ -523,7 +529,7 @@ ul.prose {
     display: flex;
     flex-direction: column;
     gap: 10px;
-    font-size: 22px;
+    font-size: 18px;
     line-height: 2.5;
   }
 
