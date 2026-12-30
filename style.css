@@ -282,9 +282,14 @@ h1 {
 }
 
 .headline {
-  text-wrap: balance;
   font-size: 21px;
   line-height: 1.4;
+}
+
+@media screen {
+  .headline {
+    text-wrap: balance;
+  }
 }
 
 @media screen and (max-width: 30rem) {
