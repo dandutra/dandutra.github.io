@@ -39,7 +39,7 @@ d.text(
 d.text((MARGIN, NAME_BASELINE), "Daniel Dutra", font=bold(96), fill=FG, anchor="ls")
 d.text(
     (MARGIN, HEADLINE_BASELINE),
-    "Full-stack developer",
+    "Software developer",
     font=regular(56),
     fill=FG,
     anchor="ls",

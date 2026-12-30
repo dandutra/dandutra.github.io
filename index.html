@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Daniel Dutra, full-stack developer</title>
+    <title>Daniel Dutra, software developer</title>
     <meta
       name="description"
-      content="Daniel Dutra, full-stack developer in Toronto. Projects, experience and resume."
+      content="Daniel Dutra, software developer in Toronto. Projects, experience and resume."
     />
     <meta name="color-scheme" content="light dark" />
     <meta
@@ -22,10 +22,10 @@
     <link rel="canonical" href="https://dandutra.github.io/" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://dandutra.github.io/" />
-    <meta property="og:title" content="Daniel Dutra, full-stack developer" />
+    <meta property="og:title" content="Daniel Dutra, software developer" />
     <meta
       property="og:description"
-      content="Daniel Dutra, full-stack developer in Toronto. Projects, experience and resume."
+      content="Daniel Dutra, software developer in Toronto. Projects, experience and resume."
     />
     <meta
       property="og:image"
@@ -36,7 +36,7 @@
     <meta property="og:image:height" content="630" />
     <meta
       property="og:image:alt"
-      content="Daniel Dutra is a full-stack developer in Toronto, Canada."
+      content="Daniel Dutra is a software developer in Toronto, Canada."
     />
     <meta name="twitter:card" content="summary_large_image" />
     <meta
@@ -77,12 +77,13 @@
           type="button"
           class="icon-btn theme-toggle"
           aria-label="Dark theme"
+          title="Toggle dark theme"
           aria-pressed="false"
           hidden
         >
           <svg
-            width="20"
-            height="20"
+            width="28"
+            height="28"
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
@@ -91,7 +92,10 @@
             stroke-linejoin="round"
             aria-hidden="true"
           >
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            <path
+              d="M5 22h14M7 22l2-11h6l2 11M7 11h10M9 11V6h6v5M8 6l4-4 4 4zM12 22v-3"
+            />
+            <path class="beams" d="M2 7l3 1M19 8l3-1" />
           </svg>
         </button>
         <button
@@ -160,12 +164,13 @@
               type="button"
               class="icon-btn theme-toggle"
               aria-label="Dark theme"
+              title="Toggle dark theme"
               aria-pressed="false"
               hidden
             >
               <svg
-                width="20"
-                height="20"
+                width="28"
+                height="28"
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
@@ -174,15 +179,19 @@
                 stroke-linejoin="round"
                 aria-hidden="true"
               >
-                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                <path
+                  d="M5 22h14M7 22l2-11h6l2 11M7 11h10M9 11V6h6v5M8 6l4-4 4 4zM12 22v-3"
+                />
+                <path class="beams" d="M2 7l3 1M19 8l3-1" />
               </svg>
             </button>
           </div>
           <p class="headline">
-            Full-stack developer<span> · </span>Toronto, Canada
+            Software developer<span> · </span>Toronto, Canada
           </p>
           <p class="status">
-            Graduating in December 2026. Open to full-stack and back-end roles.
+            I build and evaluate tools for AI-assisted development. Open to
+            backend, full-stack and reliability engineering roles.
           </p>
           <nav class="link-row" aria-label="Contact">
             <a href="resume.html">Resume</a>
@@ -197,6 +206,42 @@
         <main id="main">
           <section class="projects" aria-labelledby="projects">
             <h2 id="projects">Projects</h2>
+
+            <article class="card">
+              <div>
+                <h3 translate="no">Job Hunting Copilot</h3>
+                <p class="subtitle">AI-assisted job search · In development</p>
+              </div>
+              <p class="prose">
+                I built this to help me find my next job. It collects and
+                deduplicates postings from multiple sources, then uses Jev AI to
+                compare them against my skills and experience. The app groups
+                postings into three tiers and lets me evaluate them
+                independently, with its recommendations hidden, so I can measure
+                how often we agree.
+              </p>
+
+              <ul class="tags" aria-label="Technologies">
+                <li>TypeScript</li>
+                <li>NestJS</li>
+                <li>React</li>
+                <li>PostgreSQL</li>
+                <li>Prisma</li>
+                <li>Python</li>
+                <li>Jev AI</li>
+                <li>Docker</li>
+                <li>GitHub Actions</li>
+              </ul>
+              <div class="link-row">
+                <a href="https://github.com/dandutra/job-hunting-copilot"
+                  >Source</a
+                >
+                <a
+                  href="https://github.com/dandutra/job-hunting-copilot/tree/main/docs/kb/decisions"
+                  >Architecture decisions</a
+                >
+              </div>
+            </article>
 
             <article class="card">
               <div>
@@ -300,9 +345,9 @@
               </div>
               <ul class="prose">
                 <li>
-                  Built production PowerShell automations on Azure Function Apps
-                  and Automation runbooks, including permission audits for
-                  sensitive SharePoint folders and mailbox-health alerts.
+                  Automated weekly quota checks for about 4,000 Exchange
+                  mailboxes with PowerShell. Moved the checks from Azure
+                  Functions to Azure Automation after repeated timeouts.
                 </li>
                 <li>
                   Set up RingCentral API access with scoped roles and a JWT
@@ -329,28 +374,35 @@
           <section aria-labelledby="how">
             <h2 id="how">How I Work</h2>
             <p class="prose">
-              I build with Claude Code, and the whole setup is public in
+              I work with Claude Code and Codex. Lately, I’ve been trying to
+              answer a question about the tools I build around them. Does adding
+              a skill, a hook or another agent actually make them better?
+            </p>
+            <p class="prose">
+              I built harness-evals to find out. In one experiment, I ran the
+              same eight tasks three times each with plain Claude Code and with
+              my
               <a href="https://github.com/dandutra/agent-workflow"
-                >agent-workflow</a
-              >. I pressure-test ideas, reach a common understanding, slice the
-              plan and implement each part test-first. I record every decision,
-              gotcha and runbook in Google’s
+                >everyday setup</a
+              >. My setup passed 15 out of 24 runs against 14 for plain Claude
+              Code, at four times the estimated cost.
+            </p>
+            <p class="prose">
+              That result sent me deeper into how coding agents work. I’m
+              studying model adapters, agent loops and tool calls as I build my
+              first coding agent with Pi.
+            </p>
+            <p class="prose">
+              I keep project decisions, runbooks and lessons from things that
+              went wrong in Google’s
               <a
                 href="https://github.com/GoogleCloudPlatform/open-knowledge-format"
                 >Open Knowledge Format</a
-              >. Each pull request goes to three review agents, and a fourth
-              checks their findings against the code before I see them. A hook
-              blocks direct pushes to <code>main</code>, so every change goes
-              through review. A new tool stays only if it passes a two-week
-              productivity check recorded in the repo. All of this runs on a
-              US$20/month Claude Pro plan, with no extra usage credits or paid
-              API calls.
-            </p>
-            <p class="prose">
-              This site was planned the same way:
+              >
+              knowledge bases that both my agents and I can use. Here’s
               <a
-                href="https://github.com/dandutra/dandutra.github.io/blob/main/docs/spec.md"
-                >spec</a
+                href="https://github.com/dandutra/job-hunting-copilot/blob/main/docs/kb/index.md"
+                >one from my job search project</a
               >.
             </p>
           </section>
@@ -358,28 +410,29 @@
           <section aria-labelledby="about">
             <h2 id="about">About</h2>
             <p class="prose">
-              I like starting from a blank page. The part I enjoy most comes
-              before the code: working out what the problem is, then deciding
-              how the system should be shaped. I’m still learning to make those
-              decisions well, and AI has made me faster at it. I ask Claude to
-              argue against my plans and explain the trade-offs I missed, then I
-              write down what I chose and why. I’ve never been good at accepting
-              “that’s just how it’s done” as an answer, and a tool that keeps
-              asking “why?” suits me.
+              I spent five years as a ship pilot in Brazil, working 28 days at
+              sea followed by 28 days at home. On offshore vessels, part of my
+              job was keeping the ship in position alongside offshore
+              installations. Before an operation, I’d test how the vessel
+              drifted to help determine which side was safer to work from.
             </p>
             <p class="prose">
-              Before tech, I spent five years as a ship pilot, holding vessels
-              in position during offshore subsea operations. Writing PowerShell
-              scripts to automate compliance work on board is what first got me
-              into programming. I eventually traded the offshore life for a
-              Computer Programming diploma at Seneca Polytechnic in Toronto,
-              where I made the President’s Honour List twice. In 2026 I also
-              mentored six new students through Seneca’s Peer Mentoring program.
+              What got me into programming was the paperwork. I got tired of
+              filling out the same forms before operations, so I taught myself
+              enough PowerShell to automate some of it.
             </p>
             <p class="prose">
-              Outside of work I’m usually doing CrossFit or playing video games.
-              My only problem is that my game backlog grows faster than my
-              project backlog.
+              I wanted to find out whether I’d enjoy programming enough to make
+              a career of it. After my 12-hour shifts, I started working through
+              <a href="https://www.theodinproject.com/">The Odin Project</a>. I
+              liked it enough that my wife and I started planning a move to
+              Canada. Nearly five years later, in December 2026, I graduated
+              with Honours from Seneca Polytechnic in Toronto, earning a diploma
+              in Computer Programming with a 3.9 GPA.
+            </p>
+            <p class="prose">
+              Outside of work, I’m usually doing CrossFit or playing video
+              games. My game backlog still grows faster than my project backlog.
             </p>
           </section>
         </main>

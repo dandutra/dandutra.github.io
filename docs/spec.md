@@ -1,6 +1,6 @@
 # Portfolio spec
 
-Daniel Dutra's portfolio at `dandutra.github.io`. It shows the work done so far to recruiters, for roles in this order of preference: full-stack, back-end, front-end, ops/support.
+Daniel Dutra's portfolio at `dandutra.github.io`. It shows the work done so far to recruiters, with these interests in order of preference: AI-assisted development, backend engineering, full-stack engineering, site reliability engineering and operations.
 
 ## Principle: respect the recruiter's time
 
@@ -27,7 +27,7 @@ Every rule below is checkable in review.
 - Screen prose uses installed Charter or Bitstream Charter, then the regular WOFF2 from [Butterick’s Charter distribution](https://practicaltypography.com/charter.html). The font and its [Bitstream license](../assets/fonts/LICENSE.txt) live in `assets/fonts`. Georgia and the generic serif family cover loading and download failures.
 - Section headings are 32px with a 32×3px green bar above them. Entry headings are 24px. Reading text is 20px with 1.55 line height. The headline is 21px, with the location on its own line up to 30rem. Status and contact links are 18px.
 - Light theme uses white, text `#202124`, muted text `#545b62`, links `#087443` and tag fill `#f1f3f4`. Dark theme uses `#101214`, text `#e8eaed`, muted text `#adb5bd`, links `#55d68c` and tag fill `#23272b`.
-- Whitespace separates sections. Blocks have a 40px gap and sections have 16px top padding. Cards use 18px gaps. Project gaps are 50px on phones and 40px on desktop. Jellyfin has an extra 30px on phones and 24px on desktop.
+- Whitespace separates sections. Blocks have a 40px gap and sections have 16px top padding. Cards use 18px gaps. Project gaps are 50px on phones and 40px on desktop. Each subsequent project has an extra 30px on phones and 24px on desktop.
 - Links in prose, subtitles and status lines stay underlined. No icons except the theme toggle, the phone menu button and the back-to-top link. Links are text ("GitHub", "LinkedIn").
 - Back to top: an `<a href="#top">` fixed in a bottom corner, with the arrow from `assets/back-to-top-arrow.svg` inlined with `fill="currentColor"` so it follows the theme, and an `aria-label`. It fades in after the reader scrolls, through `animation-timeline: scroll()` and no JS. Browsers without scroll-driven animations show it all the time.
 - Desktop: a section nav (Projects, Experience, How I Work, About, Contact, Resume) sits in the right margin and stays in view with `position: sticky`. It is 18px with line height 2.5.
@@ -42,24 +42,25 @@ Every rule below is checkable in review.
 
 ### `index.html`
 
-1. **Header**: "Daniel Dutra", "Full-stack developer", Toronto, Canada. Status line: graduating Dec 2026, open to full-stack and back-end roles. The school name stays out of the header; About and the resume name it. Links: Resume, GitHub, LinkedIn, Email.
+1. **Header**: "Daniel Dutra", "Software developer", Toronto, Canada. Status line: I build and evaluate tools for AI-assisted development. Open to backend, full-stack and reliability engineering roles. The school name stays out of the header; About and the resume name it. Links: Resume, GitHub, LinkedIn, Email.
 2. **Projects**
+   - **Job Hunting Copilot**, in development. Cover multi-source ingestion, Jev AI and blind evaluation. Link to source and architecture decisions.
    - **Casa Escala**, subtitle "Shift-rotation matcher for offshore crews". Repo `schedule-matcher`. Two screenshots side by side: the shift calendar (`assets/casa-escala.webp`) and the best days for a group to meet (`assets/casa-escala-groups.webp`). Each is WebP, shown at 600×630 from the top, under 40 KB, with `loading="lazy"` and explicit width and height. Note: UI in Brazilian Portuguese, built for Brazilian offshore crews. Links: Live site (`casaescala.me`); Source once the repo is public.
    - **Jellyfin Home Server**. Repo `jellyfin-home-server`. Framed as a self-hosted media server; the download stack is described neutrally ("automated media management behind a VPN kill switch").
    - Each card: summary of up to 3 sentences, a row of tech tags, links.
    - Closes with a "More projects on GitHub" link. No list of smaller repos.
 3. **Experience**: HOOPP, Systems Developer (Co-op), May 2025 – Dec 2025, as one entry. Then one line: five years as a ship pilot (offshore and cargo), Rio de Janeiro.
-4. **How I Work**: the AI-assisted workflow, with the `agent-workflow` repo as evidence. A section, not a project card.
-5. **About**: three paragraphs. First, the preference for new projects and design work, and how Daniel learns design with AI. Second, the switch from ship pilot to developer, education, and one sentence on peer mentoring. Third, one or two lines on life outside work.
+4. **How I Work**: Claude Code and Codex, the private harness-evals experiment, Pi and Google's Open Knowledge Format. Link to agent-workflow and the public copilot knowledge base. Keep evaluation tasks and fixtures private.
+5. **About**: ship piloting, PowerShell paperwork automation, studying after shifts, moving to Canada, graduating with Honours and life outside work.
 6. **Contact**: one line and the links Email, LinkedIn and GitHub. Doubles as the footer.
 
 ### `resume.html`
 
 1. Header: name, headline, Toronto, and the links Email, LinkedIn and GitHub as text, in the same format as the Contact section on `index.html`. The print stylesheet prints each link's address after its label, so the PDF and ATS parsers get the addresses as text.
-2. Experience: HOOPP, then one merged Ship Pilot entry for Oceanpact and Starnav (Feb 2019 – Mar 2024). The merged entry has two bullets: the PowerShell compliance automation first, then one bullet for the maritime work.
-3. Projects: Casa Escala, Jellyfin Home Server.
+2. Experience: HOOPP, then one merged Ship Pilot entry for Oceanpact and Starnav (Feb 2019 – Mar 2024). The merged entry has three bullets covering PowerShell automation, dynamic positioning and operational responsibilities.
+3. Projects: Job Hunting Copilot, Casa Escala, Jellyfin Home Server.
 4. Skills, grouped: Languages; Back-end and data; Front-end; Cloud and ops; Tools. This list is what ATS keyword matching reads.
-5. Education: Diploma, Computer Programming, Seneca Polytechnic, Dec 2026, President's Honour List (Summer 2024, Fall 2024). B.S. Nautical Sciences, EFOMM, Rio de Janeiro, 2014 – 2019.
+5. Education: Diploma, Computer Programming, Seneca Polytechnic, Dec 2026, Honours, 3.9 GPA, President's Honour List (Summer 2024, Fall 2024). B.S. Nautical Sciences, EFOMM, Rio de Janeiro, 2014 – 2019.
 6. Leadership & Volunteering: Seneca Peer Mentoring, May 2026 – Aug 2026. Guided 6 new students to college resources such as career fairs, and helped them with program choices and time management, about 3 hours a week.
 
 The screen version uses the formatting of `index.html`: the same type scale, colours, themes and toggle, and entries styled like the HOOPP entry there (heading, muted dates line, bullet list).
@@ -79,11 +80,11 @@ This is the general resume. Tailored versions for applications live outside this
 
 - The copy is drafted in `docs/content-draft.md` and reviewed there before it goes into HTML. The unslop rules apply.
 - Published: name, Toronto, `danieldutra06@gmail.com` (plain `mailto:`), GitHub `dandutra`, LinkedIn `https://www.linkedin.com/in/daniel-dutra-489718a2/`. Never a phone number.
-- GPA is not shown until it is back to 4.0.
+- Show the final 3.9 GPA and Honours in About and Education.
 - HOOPP work is described at the level of services, APIs and outcomes. Never internal system names, data or hostnames.
 - Casa Escala copy never includes the OAuth client ID, the backup bucket name or SSH host aliases.
 - The old Node/Express/MySQL version of schedule-matcher is not mentioned.
-- The job-hunting copilot is added only once its repo exists with a README.
+- The job-hunting copilot needs a public repository with a README before the card goes live.
 - `index.html` and `resume.html` are maintained by hand. When one changes, check the other and regenerate `resume.pdf`.
 
 ## Checks
@@ -123,4 +124,4 @@ Tracked as GitHub Issues on `dandutra/dandutra.github.io`. The repo exists. Page
 7. **Assets and 404.** Preview image, compressed screenshot, `404.html`. Blocked by 1 and 5.
 8. **Launch.** Pages switched from `offline` back to `main`, then the `offline` branch deleted. GoatCounter tag, Lighthouse pass within budget, browser-translation check to Portuguese, contrast check in both themes. Blocked by 6 and 7.
 9. **Casa Escala source link.** Add once schedule-matcher is scrubbed and public. Blocked by the scrub in the schedule-matcher repo: rotate the OAuth client ID in `deploy/casaescala.env.example`, replace it with a placeholder, check git history.
-10. **Copilot card.** Add once the job copilot repo exists with a README.
+10. **Copilot card.** Publish once the public repository has a README.
