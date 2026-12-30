@@ -9,13 +9,23 @@ All page copy, for review before it goes into HTML. Rules: [spec.md](spec.md), "
 ## Header
 
 **Daniel Dutra**
-Full-stack developer · Toronto, Canada
+Software developer · Toronto, Canada
 
-Graduating in December 2026. Open to full-stack and back-end roles.
+I build and evaluate tools for AI-assisted development. Open to backend, full-stack and reliability engineering roles.
 
 Resume · GitHub · LinkedIn · Email
 
 ## Projects
+
+### Job Hunting Copilot
+
+AI-assisted job search · In development
+
+I built this to help me find my next job. It collects and deduplicates postings from multiple sources, then uses Jev AI to compare them against my skills and experience. The app groups postings into three tiers and lets me evaluate them independently, with its recommendations hidden, so I can measure how often we agree.
+
+`TypeScript` `NestJS` `React` `PostgreSQL` `Prisma` `Python` `Jev AI` `Docker` `GitHub Actions`
+
+[Source](https://github.com/dandutra/job-hunting-copilot) · [Architecture decisions](https://github.com/dandutra/job-hunting-copilot/tree/main/docs/kb/decisions)
 
 ### Casa Escala
 
@@ -50,7 +60,7 @@ More projects on GitHub
 
 May 2025 – Dec 2025 · Toronto
 
-- Built production PowerShell automations on Azure Function Apps and Automation runbooks, including permission audits for sensitive SharePoint folders and mailbox-health alerts.
+- Automated weekly quota checks for about 4,000 Exchange mailboxes with PowerShell. Moved the checks from Azure Functions to Azure Automation after repeated timeouts.
 - Set up RingCentral API access with scoped roles and a JWT service account, so another team could pull call logs into Azure Data Factory.
 - Administered Exchange hybrid, SharePoint, Power Platform, Microsoft Teams Rooms, and RingCentral services, and resolved staff support requests.
 - Supported the organization-wide rollout of Copilot Studio and agents with user guides, licensing and support requests.
@@ -59,17 +69,23 @@ Before tech: ship pilot for 5 years on offshore subsea and cargo vessels, Rio de
 
 ## How I Work
 
-I build with Claude Code, and the whole setup is public in [agent-workflow](https://github.com/dandutra/agent-workflow). I pressure-test ideas, reach a common understanding, slice the plan and implement each part test-first. I record every decision, gotcha and runbook in Google's [Open Knowledge Format](https://github.com/GoogleCloudPlatform/open-knowledge-format). Each pull request goes to three review agents, and a fourth checks their findings against the code before I see them. A hook blocks direct pushes to `main`, so every change goes through review. A new tool stays only if it passes a two-week productivity check recorded in the repo. All of this runs on a US$20/month Claude Pro plan, with no extra usage credits or paid API calls.
+I work with Claude Code and Codex. Lately, I've been trying to answer a question about the tools I build around them. Does adding a skill, a hook or another agent actually make them better?
 
-This site was planned the same way: [spec](https://github.com/dandutra/dandutra.github.io/blob/main/docs/spec.md).
+I built harness-evals to find out. In one experiment, I ran the same eight tasks three times each with plain Claude Code and with my [everyday setup](https://github.com/dandutra/agent-workflow). My setup passed 15 out of 24 runs against 14 for plain Claude Code, at four times the estimated cost.
+
+That result sent me deeper into how coding agents work. I'm studying model adapters, agent loops and tool calls as I build my first coding agent with Pi.
+
+I keep project decisions, runbooks and lessons from things that went wrong in Google's [Open Knowledge Format](https://github.com/GoogleCloudPlatform/open-knowledge-format) knowledge bases that both my agents and I can use. Here's [one from my job search project](https://github.com/dandutra/job-hunting-copilot/blob/main/docs/kb/index.md).
 
 ## About
 
-I like starting from a blank page. The part I enjoy most comes before the code: working out what the problem is, then deciding how the system should be shaped. I'm still learning to make those decisions well, and AI has made me faster at it. I ask Claude to argue against my plans and explain the trade-offs I missed, then I write down what I chose and why. I've never been good at accepting "that's just how it's done" as an answer, and a tool that keeps asking "why?" suits me.
+I spent five years as a ship pilot in Brazil, working 28 days at sea followed by 28 days at home. On offshore vessels, part of my job was keeping the ship in position alongside offshore installations. Before an operation, I'd test how the vessel drifted to help determine which side was safer to work from.
 
-Before tech, I spent five years as a ship pilot, holding vessels in position during offshore subsea operations. Writing PowerShell scripts to automate compliance work on board is what first got me into programming. I eventually traded the offshore life for a Computer Programming diploma at Seneca Polytechnic in Toronto, where I made the President's Honour List twice. In 2026 I also mentored six new students through Seneca's Peer Mentoring program.
+What got me into programming was the paperwork. I got tired of filling out the same forms before operations, so I taught myself enough PowerShell to automate some of it.
 
-Outside of work I'm usually doing CrossFit or playing video games. My only problem is that my game backlog grows faster than my project backlog.
+I wanted to find out whether I'd enjoy programming enough to make a career of it. After my 12-hour shifts, I started working through [The Odin Project](https://www.theodinproject.com/). I liked it enough that my wife and I started planning a move to Canada. Nearly five years later, in December 2026, I graduated with Honours from Seneca Polytechnic in Toronto, earning a diploma in Computer Programming with a 3.9 GPA.
+
+Outside of work, I'm usually doing CrossFit or playing video games. My game backlog still grows faster than my project backlog.
 
 ## Contact
 
@@ -86,7 +102,7 @@ _Below the links, in muted text. "Source" links to github.com/dandutra/dandutra.
 # resume.html
 
 **Daniel Dutra**
-Full-stack developer · Toronto, Canada
+Software developer · Toronto, Canada
 Email · LinkedIn · GitHub
 Download PDF · Back to the portfolio _(screen only, not printed)_
 
@@ -111,10 +127,16 @@ May 2025 – Dec 2025 · Toronto, ON
 
 Feb 2019 – Mar 2024 · Rio de Janeiro, Brazil
 
-- Automated regulatory compliance tasks with PowerShell scripts.
-- Operated the Dynamic Positioning system during subsea operations, and led emergency drills with 100% compliance in safety audits.
+- Automated parts of pre-operation safety paperwork with PowerShell.
+- Operated dynamic positioning systems as a certified Dynamic Positioning Operator and conducted drift tests before offshore operations.
+- Managed navigation equipment maintenance and certification, led emergency drills and coordinated operational reporting with shore-based teams.
 
 ## Projects
+
+### Job Hunting Copilot, in development · github.com/dandutra/job-hunting-copilot
+
+- Built a TypeScript app with NestJS, React and PostgreSQL to collect and deduplicate job postings across multiple sources.
+- Used Jev AI to compare postings with my experience and built a blind review queue to check the three-tier classification against my own judgement.
 
 ### Casa Escala, shift-rotation matcher for offshore crews · casaescala.me
 
@@ -133,14 +155,14 @@ Feb 2019 – Mar 2024 · Rio de Janeiro, Brazil
 - **Back-end and data:** HTTP servers in Go, Node.js, Express, REST APIs, SQLite, Oracle, OAuth 2.0, JWT
 - **Front-end:** HTML, CSS, JavaScript, htmx
 - **Cloud and ops:** Azure Functions, Azure Automation, Azure Key Vault, Application Insights, Microsoft Graph, Exchange Online, SharePoint, Microsoft 365 administration, Linux (systemd, ufw), Caddy, Cloudflare, Windows administration
-- **Tools:** Git, GitHub Actions, Azure DevOps, Azure Pipelines, Jenkins, Selenium, PnP PowerShell, ServiceNow, Claude Code, Copilot Studio
+- **Tools:** Git, GitHub Actions, Azure DevOps, Azure Pipelines, Jenkins, Selenium, PnP PowerShell, ServiceNow, Claude Code, Codex, Copilot Studio
 
 ## Education
 
 ### Diploma, Computer Programming, Seneca Polytechnic
 
-Expected Dec 2026 · Toronto, ON
-President's Honour List, Summer 2024 and Fall 2024.
+Dec 2026 · Toronto, ON
+Graduated with Honours, 3.9 GPA. President's Honour List, Summer 2024 and Fall 2024.
 
 ### B.S. Nautical Sciences, EFOMM (Merchant Marine Officers School)
 

@@ -164,6 +164,23 @@ code {
   cursor: pointer;
 }
 
+.theme-toggle {
+  border: 0;
+  background: transparent;
+}
+
+.theme-toggle:hover {
+  color: var(--muted);
+}
+
+.theme-toggle[aria-pressed="false"] .beams {
+  display: none;
+}
+
+.theme-toggle .beams {
+  stroke: var(--link);
+}
+
 .icon-btn:hover {
   border-color: var(--muted);
 }
@@ -649,6 +666,7 @@ ul.prose {
     break-after: avoid;
   }
 
+  .resume section[aria-labelledby="projects"] article,
   li {
     break-inside: avoid;
   }
